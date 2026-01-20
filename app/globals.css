@@ -1,26 +1,61 @@
 @import "tailwindcss";
-
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@font-face {
+  font-family: "FirstLove";
+  src: url("/fonts/FirstLoveRegular.woff2") format("woff2"),
+       url("/fonts/FirstLoveRegular.woff") format("woff");
+  font-weight: 600;
+  
+  font-style: normal;
+  font-display: swap;
+}
+.text-stroke-dark {
+  -webkit-text-stroke: 2px #101212;
+  
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+.text-stroke-red {
+  -webkit-text-stroke: 2px #f99959;
+  
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+.text-stroke-white {
+  -webkit-text-stroke: 2px rgb(244, 245, 236);
+
+}
+
+/* small custom utilities & keyframes to match original animations */
+@layer utilities {
+  @keyframes fadeIn1 {
+    0% { opacity:1; }
+    25% { opacity:0; }
+    50% { opacity:1; }
+    100% { opacity:0; }
+  }
+  .fade-in1 { animation: fadeIn1 500ms ease-in-out; }
+
+  @keyframes slideInRight {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+  }
+  .slide-in-right { animation: slideInRight 1.2s ease-out forwards; }
+
+  @keyframes moveRight {
+    from { transform: translateX(-10px); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+  }
+  .move-right { animation: moveRight 1.2s ease-in-out forwards; }
+
+  .bg-fixed-fill {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-}
+/* small body defaults */
+:root { --accent: #a8075d; }
+html,body,#root { height: 100%; }
+body { background: #000; color: #fff; font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; }
